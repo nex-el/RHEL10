@@ -22,6 +22,7 @@ qm set <VMID> \
   --bios ovmf \
   --efidisk0 local-lvm:1 \
   --scsihw virtio-scsi-single \
-  --scsi0 local-lvm:20 \
   --net0 virtio,bridge=vmbr0 \
   --memory 2048   
+  --scsi0 local-lvm:20,discard=on,iothread=1 \
+  --agent enabled=1   
