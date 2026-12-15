@@ -1,0 +1,27 @@
+CPU Type	x86-64-v3 (or host)	
+
+Machine/BIOS	q35 + OVMF (UEFI)	
+(RHEL 10 installer expects UEFI)
+EFI Disk	1 GiB
+
+SCSI Controller	virtio-scsi-single	Default;
+Disk Bus	SCSI (virtio)	virtio_scsi is in RHEL 10 initramfs
+
+Network	VirtIO	virtio_net
+RAM	≥ 2 GiB	RHEL 10 installer minimum
+Disk Size	≥ 10 GiB	Installer minimum
+
+Using OVMF (UEFI) with q35 chipset
+
+(after testing this will the baseline)
+using host because of old HW using: x86-64-v2-AES
+
+qm set <VMID> \
+  --cpu x86-64-v3 \
+  --machine q35 \
+  --bios ovmf \
+  --efidisk0 local-lvm:1 \
+  --scsihw virtio-scsi-single \
+  --scsi0 local-lvm:20 \
+  --net0 virtio,bridge=vmbr0 \
+  --memory 2048   
